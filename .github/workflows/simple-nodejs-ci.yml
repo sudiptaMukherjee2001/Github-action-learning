@@ -53,6 +53,6 @@ jobs:
         
         - name: Build Docker image
           run: |
-            docker build -t simple-nodejs-image:github-actions .
+            docker build -f ./simple-nodejs-ci/Dockerfile -t simple-nodejs-image:github-actions .
         
         
