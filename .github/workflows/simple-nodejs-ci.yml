@@ -58,9 +58,10 @@ jobs:
           run: docker images | grep simple-nodejs-image
         
         - name: docker hub login
+          env:
+            DOCKER_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+            DOCKER_PASSWORD: ${{ secrets.DOCKERHUB_TOKEN }}
           run: |
-            username: ${{ secrets.DOCKERHUB_USERNAME }}
-            password: ${{ secrets.DOCKERHUB_TOKEN }}
-            docker login -u $username -p $password
+            docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
             echo "Logged in to Docker Hub successfully updated"
         
