@@ -54,5 +54,6 @@ jobs:
         - name: Build Docker image
           run: |
             docker build -f ./simple-nodejs-ci/Dockerfile -t simple-nodejs-image:github-actions .
-        
+        - name: show docker images
+          run: docker images | grep simple-nodejs-image        
         
