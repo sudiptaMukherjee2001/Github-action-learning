@@ -44,3 +44,15 @@ jobs:
             - name: start application
               run: npm start
               working-directory: simple-nodejs-ci/
+    
+    docker_build_job:
+     runs-on: ubuntu-latest
+     steps:
+        - name: Checkout repository
+          uses: actions/checkout@v4
+        
+        - name: Build Docker image
+          run: |
+            docker build -t simple-nodejs-image:github-actions .
+        
+        
