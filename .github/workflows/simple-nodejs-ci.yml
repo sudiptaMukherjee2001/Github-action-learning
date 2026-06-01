@@ -62,6 +62,6 @@ jobs:
             DOCKER_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
             DOCKER_PASSWORD: ${{ secrets.DOCKERHUB_TOKEN }}
           run: |
-            docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
+            echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
             echo "Logged in to Docker Hub successfully updated"
         
