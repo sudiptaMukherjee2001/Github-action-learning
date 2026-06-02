@@ -89,7 +89,7 @@ jobs: # this is also refer as stages - inside stages we are having multiple stag
     steps:
       - name: store the env name
         id: env_name
-        run: echo "staging">> $output_value.txt
+        run: echo "staging">> $GITHUB_OUTPUT
 
   Output_used_concept_in_github_actions:
     needs: Output_upload_concept_in_github_actions
