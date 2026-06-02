@@ -82,16 +82,16 @@ jobs: # this is also refer as stages - inside stages we are having multiple stag
       - name: Read artifact
         run: cat artifact.txt
 
-  Output_upload_concept_in_github_actions:
+  Output_upload_concept_in_github_actions: #job5
     runs-on: ubuntu-latest
-    outputs:
-      env: ${{ steps.env_name.outputs.env }} #steps.<step-id>.outputs.<output-name>
+    outputs: # here env is JOB OUTPUT NAME and ${{ steps.env_name.outputs.environment }} is value of that output which we are fetching from step output
+      env: ${{ steps.env_name.outputs.environment }} #steps.<step-id>.outputs.<step-output-name>
     steps:
       - name: store the env name
         id: env_name
-        run: echo "staging">> $GITHUB_OUTPUT
+        run: echo "environment=staging">> $GITHUB_OUTPUT # here environment is step output name and staging is value of that output which we want to print in other job
 
-  Output_used_concept_in_github_actions:
+  Output_used_concept_in_github_actions: #job6
     needs: Output_upload_concept_in_github_actions
     runs-on: ubuntu-latest
     
