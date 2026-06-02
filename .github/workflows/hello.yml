@@ -67,3 +67,11 @@ jobs: # this is also refer as stages - inside stages we are having multiple stag
         with:
           name: artifact-file
           path: artifact.txt
+  
+  artifact_used_stage_in_another_job: #job4
+    runs-on: ubuntu-latest
+    steps:     
+      - name: Fetch artifact file
+        uses: actions/download-artifact@v5
+        with:
+          name: artifact-file
