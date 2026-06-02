@@ -85,7 +85,7 @@ jobs: # this is also refer as stages - inside stages we are having multiple stag
   Output_upload_concept_in_github_actions:
     runs-on: ubuntu-latest
     outputs:
-      env: ${{ steps.env_name.outputs }}
+      env: ${{ steps.env_name.outputs.env }} #steps.<step-id>.outputs.<output-name>
     steps:
       - name: store the env name
         id: env_name
