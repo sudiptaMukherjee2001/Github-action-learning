@@ -63,7 +63,7 @@ jobs: # this is also refer as stages - inside stages we are having multiple stag
         run: cat artifact.txt
       
       - name: Upload artifact file
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: artifact-file
           path: artifact.txt
