@@ -51,3 +51,13 @@ jobs: # this is also refer as stages - inside stages we are having multiple stag
     steps:
       - name: Print message
         run: echo "test stage is running"
+  
+  artifact_upload_stage: #job3
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create artifact file
+        run: |
+         echo "Hello from build job from artifact_upload_stage" > artifact.txt
+      
+      - name: display artifact file
+        run: cat artifact.txt
