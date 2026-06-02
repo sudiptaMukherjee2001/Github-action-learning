@@ -55,13 +55,14 @@ jobs: # this is also refer as stages - inside stages we are having multiple stag
   artifact_upload_stage: #job3
     runs-on: ubuntu-latest
     steps:
+      # 1. create artifact file
       - name: Create artifact file
         run: |
          echo "Hello from build job from artifact_upload_stage" > artifact.txt
       
       - name: display artifact file
         run: cat artifact.txt
-      
+       # 2. upload artifact file
       - name: Upload artifact file
         uses: actions/upload-artifact@v4
         with:
@@ -71,7 +72,8 @@ jobs: # this is also refer as stages - inside stages we are having multiple stag
   artifact_used_stage_in_another_job: #job4
     needs: artifact_upload_stage
     runs-on: ubuntu-latest
-    steps:     
+    steps:    
+    # 3. fetch artifact file 
       - name: Fetch artifact file
         uses: actions/download-artifact@v5
         with:
@@ -79,3 +81,21 @@ jobs: # this is also refer as stages - inside stages we are having multiple stag
 
       - name: Read artifact
         run: cat artifact.txt
+
+  Output_upload_concept_in_github_actions:
+    runs-on: ubuntu-latest
+    outputs:
+      env: ${{ steps.env_name.outputs }}
+    steps:
+      - name: store the env name
+        id: env_name
+        run: echo "staging">> $output_value.txt
+
+  Output_used_concept_in_github_actions:
+    needs: Output_upload_concept_in_github_actions
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: print the env name
+        run: echo ${{ needs.Output_upload_concept_in_github_actions.outputs.env }}
+
