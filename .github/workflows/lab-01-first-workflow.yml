@@ -1,0 +1,21 @@
+name: Lab 01 - First Workflow
+
+on:
+  workflow_dispatch:
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print hello message
+        run: echo "Hello GitHub Actions"
+
+      - name: Check operating system
+        run: uname -a
+
+      - name: Check current user
+        run: whoami
+
+      - name: Check working directory
+        run: pwd
