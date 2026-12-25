@@ -1,0 +1,21 @@
+name: Lab 02 - Workflow Triggers
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+
+jobs:
+  trigger-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print message
+        run: echo "Workflow triggered successfully"
+
+      - name: Check event name
+        run: echo "$GITHUB_EVENT_NAME"
+
+      - name: Check branch reference
+        run: echo "$GITHUB_REF"
