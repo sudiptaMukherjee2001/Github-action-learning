@@ -20,16 +20,20 @@ jobs:
       - name: Getting the repository in Github wrkspace
         uses: actions/checkout@v4
 
+
       - name: List all files after checkout
         run: ls -la
       
+
       - name: Check working directory after checkout
         run: pwd
+
 
       - name: Read the lab 3 demo file
         run: cat lab-03-demo.txt
 
-      - name: Execute multiline commands
+
+      - name: Execute multiline commands by using pipe (|) symbol
         run: |
           echo "Listing all files inside repo after checkout"
           ls -la
@@ -41,9 +45,12 @@ jobs:
           pwd
           echo "Listing all files after changing the directory"
           ls -la
+
+
       - name: Check directory in new step
         run: pwd
       
+
       - name: Get to know how to work with subdirectories
         working-directory: lab-03-practice
         run: |
@@ -52,3 +59,11 @@ jobs:
           echo " printing the current location of the subdirectory"
           pwd
           cat demo.txt
+
+      
+      - name: Define the step level environment variable
+        env:
+          MY_NAME: "SUDIPTA"
+          last_name: "Mukherjee"
+        run: |
+          echo "My name is $MY_NAME $last_name"
