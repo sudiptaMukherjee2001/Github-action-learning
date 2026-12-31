@@ -77,3 +77,12 @@ jobs:
           echo "My name is $MY_NAME $last_name"
 
           echo $JOB_LEVEL_ENVIRONMENT_VARIABLE
+  
+  second-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: TRY TO ACCESS ENV VARIABLES DEFINED IN "checkout-demo" JOB - BUT IT WILL NOT WORK BECAUSE THE JOB LEVEL ENVIRONMENT VARIABLE IS DEFINED IN A DIFFERENT JOB
+        run: |
+
+          echo $JOB_LEVEL_ENVIRONMENT_VARIABLE
