@@ -67,3 +67,7 @@ jobs:
           last_name: "Mukherjee"
         run: |
           echo "My name is $MY_NAME $last_name"
+
+      - name: TRY TO ACCESS THE STEP LEVEL ENVIRONMENT VARIABLE IN ANOTHER STEP - BUT IT WILL NOT WORK BECAUSE THE ENVIRONMENT VARIABLE IS DEFINED IN A DIFFERENT STEP
+        run: |
+          echo "My name is $MY_NAME $last_name"
