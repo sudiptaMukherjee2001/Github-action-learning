@@ -43,3 +43,12 @@ jobs:
           ls -la
       - name: Check directory in new step
         run: pwd
+      
+      - name: Get to know how to work with subdirectories
+        working-directory: lab-03-practice
+        run: |
+          echo "Listing all files inside subdirectory"
+          ls -la
+          echo " printing the current location of the repo after checkout"
+          pwd
+          cat demo.txt
