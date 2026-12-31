@@ -16,3 +16,15 @@ jobs:
 
       - name: Check workspace location
         run: echo "$GITHUB_WORKSPACE"
+      
+      - name: Getting the repository in Github wrkspace
+        uses: actions/checkout@v4
+
+      - name: List all files after checkout
+        run: ls -la
+      
+      - name: Check working directory after checkout
+        run: pwd
+
+      - name: Read the lab 3 demo file
+        run: cat lab-03-demo.txt
