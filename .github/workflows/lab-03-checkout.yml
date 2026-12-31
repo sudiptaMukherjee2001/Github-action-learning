@@ -7,6 +7,9 @@ jobs:
   checkout-demo:
     runs-on: ubuntu-latest
 
+    env:
+      JOB_LEVEL_ENVIRONMENT_VARIABLE: "This is a job level environment variable"
+
     steps:
       - name: Check working directory
         run: pwd
@@ -67,7 +70,10 @@ jobs:
           last_name: "Mukherjee"
         run: |
           echo "My name is $MY_NAME $last_name"
+          echo "$JOB_LEVEL_ENVIRONMENT_VARIABLE"
 
       - name: TRY TO ACCESS THE STEP LEVEL ENVIRONMENT VARIABLE IN ANOTHER STEP - BUT IT WILL NOT WORK BECAUSE THE ENVIRONMENT VARIABLE IS DEFINED IN A DIFFERENT STEP
         run: |
           echo "My name is $MY_NAME $last_name"
+
+          echo $JOB_LEVEL_ENVIRONMENT_VARIABLE
