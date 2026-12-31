@@ -49,6 +49,6 @@ jobs:
         run: |
           echo "Listing all files inside subdirectory"
           ls -la
-          echo " printing the current location of the repo after checkout"
+          echo " printing the current location of the subdirectory"
           pwd
           cat demo.txt
