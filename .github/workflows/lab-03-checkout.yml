@@ -3,6 +3,9 @@ name: Lab 03 - Repository Checkout
 on:
   workflow_dispatch:
 
+env:
+  WORKFLOW_LEVEL_ENVIRONMENT_VARIABLE: "This is a workflow level environment variable"
+
 jobs:
   checkout-demo:
     runs-on: ubuntu-latest
@@ -77,6 +80,8 @@ jobs:
           echo "My name is $MY_NAME $last_name"
 
           echo $JOB_LEVEL_ENVIRONMENT_VARIABLE
+
+          echo $WORKFLOW_LEVEL_ENVIRONMENT_VARIABLE
   
   second-job:
     runs-on: ubuntu-latest
@@ -86,3 +91,4 @@ jobs:
         run: |
 
           echo $JOB_LEVEL_ENVIRONMENT_VARIABLE
+          echo $WORKFLOW_LEVEL_ENVIRONMENT_VARIABLE
