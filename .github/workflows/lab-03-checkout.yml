@@ -39,3 +39,5 @@ jobs:
           cd ..
           echo "present directory"
           pwd
+          echo "Listing all files after changing the directory"
+          ls -la
