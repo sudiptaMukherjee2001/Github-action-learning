@@ -35,4 +35,7 @@ jobs:
           ls -la
           echo " printing the current location of the repo after checkout"
           pwd
-      
+          echo "Changing the current directory"
+          cd ..
+          echo "present directory"
+          pwd
