@@ -28,3 +28,11 @@ jobs:
 
       - name: Read the lab 3 demo file
         run: cat lab-03-demo.txt
+
+      - name: Execute multiline commands
+        run: |
+          echo "Listing all files inside repo after checkout"
+          ls -la
+          echo " printing the current location of the repo after checkout"
+          pwd
+      
