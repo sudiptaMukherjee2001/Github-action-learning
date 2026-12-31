@@ -41,3 +41,5 @@ jobs:
           pwd
           echo "Listing all files after changing the directory"
           ls -la
+      - name: Check directory in new step
+        run: pwd
